@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#202633">
+    <meta name="description" content="A playable coding academy for HTML, Python, Java, C++, and C# beginners.">
+    <title>CodeQuest Academy</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel" aria-label="CodeQuest Academy game">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Playable coding trainer</p>
+            <h1>CodeQuest Academy</h1>
+          </div>
+          <div class="top-actions" aria-label="App actions">
+            <button id="openMenu" type="button">Menu</button>
+            <button id="openProgress" type="button">Progress</button>
+            <button id="soundToggle" type="button" aria-pressed="true">Sound On</button>
+          </div>
+          <div class="stats" aria-label="Player stats">
+            <div>
+              <span id="stars">0</span>
+              <small>Stars</small>
+            </div>
+            <div>
+              <span id="levelCount">1/6</span>
+              <small>Level</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-strip">
+          <button class="nav-button" id="prevLevel" type="button" aria-label="Previous level">&lt;</button>
+          <div>
+            <h2 id="levelTitle">Loading</h2>
+            <p id="levelConcept">Loading lesson</p>
+          </div>
+          <button class="nav-button" id="nextLevel" type="button" aria-label="Next level">&gt;</button>
+        </div>
+
+        <nav class="language-track" id="languageTrack" aria-label="Choose a coding language"></nav>
+
+        <div class="workspace">
+          <div class="board-wrap">
+            <canvas id="gameCanvas" width="560" height="560" aria-label="Game board"></canvas>
+            <div class="message" id="message" role="status">Build your program, then press Run.</div>
+          </div>
+
+          <aside class="code-lab" aria-label="Coding controls">
+            <div class="lab-section">
+              <h3>Command Blocks</h3>
+              <div class="block-bank" id="blockBank"></div>
+            </div>
+
+            <div class="lab-section program-section">
+              <div class="section-header">
+                <h3>Your Program</h3>
+                <button id="clearProgram" type="button">Clear</button>
+              </div>
+              <ol class="program-list" id="programList"></ol>
+            </div>
+
+            <div class="run-row">
+              <button class="primary" id="runProgram" type="button">Run</button>
+              <button id="stepProgram" type="button">Step</button>
+              <button id="resetLevel" type="button">Reset</button>
+            </div>
+
+            <div class="challenge-box">
+              <div class="section-header">
+                <h3 id="challengeTitle">Language Challenge</h3>
+                <span id="challengeBadge">HTML</span>
+              </div>
+              <pre><code id="codeSnippet"></code></pre>
+              <p id="challengeQuestion"></p>
+              <div class="choice-list" id="choiceList"></div>
+            </div>
+
+            <div class="hint-box">
+              <h3>Lesson</h3>
+              <p id="lessonText"></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <section class="overlay" id="menuOverlay" aria-label="Main menu">
+      <div class="modal menu-modal">
+        <p class="eyebrow">Store-ready learning game</p>
+        <h2>Pick a language, solve code cards, and guide the robot.</h2>
+        <p class="modal-copy">
+          Learn HTML, Python, Java, C++, and C# through short puzzles. Each track saves progress separately and unlocks badges.
+        </p>
+        <div class="menu-grid" id="menuLanguageGrid"></div>
+        <div class="modal-actions">
+          <button class="primary" id="startLearning" type="button">Start Learning</button>
+          <button id="menuProgress" type="button">View Progress</button>
+          <a href="privacy.html">Privacy</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="overlay hidden" id="progressOverlay" aria-label="Progress dashboard">
+      <div class="modal progress-modal">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Your academy record</p>
+            <h2>Progress</h2>
+          </div>
+          <button id="closeProgress" type="button" aria-label="Close progress">x</button>
+        </div>
+        <div class="progress-grid" id="progressGrid"></div>
+        <div class="badges" id="badgeList"></div>
+        <div class="modal-actions">
+          <button id="resetProgress" type="button">Reset Progress</button>
+        </div>
+      </div>
+    </section>
+
+    <template id="programItemTemplate">
+      <li>
+        <span></span>
+        <button type="button" aria-label="Remove command">x</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
